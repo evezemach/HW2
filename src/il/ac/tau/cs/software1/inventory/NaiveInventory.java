@@ -6,35 +6,43 @@ package il.ac.tau.cs.software1.inventory;
 public class NaiveInventory implements Inventory {
 
 	private static final int INITIAL_CAPACITY = 100;
-
-	// TODO: add the fields:
-	//       - an array of Collectibles (it may be larger than the number of items actually stored)
-	//       - an int that counts how many items are actually stored
+	private Collectible[] inventory;
+	private int items;
 
 	public NaiveInventory() {
-		// TODO: implement
+		inventory = new Collectible[INITIAL_CAPACITY];
 	}
 
 	@Override
 	public void collect(Collectible collectible) {
-		// TODO: implement
+		items++;
+		int inventoryLength = inventory.length;
+		if (items > inventoryLength){	
+			Collectible[] inventoryNew =new Collectible[inventoryLength*2];
+			for (int i=0 ; i<inventory.length ; i++){
+				inventoryNew[i] = inventory[i];
+			}
+			inventory = inventoryNew;
+		}
+		inventory[items-1]=collectible;
 	}
 
 	@Override
 	public float getTotalWeight() {
-		// TODO: implement
-		return 0.f;
+		float sum = 0;
+		for (int i=0 ; i<items ; i++){
+			sum += inventory[i].getWeight();
+		}
+		return sum;
 	}
 
 	@Override
 	public int getCurrentCount() {
-		// TODO: implement
-		return 0;
+		return items;
 	}
 
 	// Returns the array of Collectibles that is stored in the field of this class
 	public Collectible[] getCollArr() {
-		// TODO: implement
-		return null;
+		return inventory;
 	}
 }
